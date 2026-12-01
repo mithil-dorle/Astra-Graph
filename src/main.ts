@@ -1,114 +1,123 @@
-import {
-	Editor,
-	MarkdownView,
-	MarkdownFileInfo,
-	Modal,
-	Notice,
-	Plugin,
-} from 'obsidian';
+/**
+ * Lumen-Graph plugin entry point.
+ * Keeps startup minimal by registering only the graph view, commands, ribbon icon,
+ * hover-link source, and dedicated settings tab.
+ */
+import { Plugin, WorkspaceLeaf } from 'obsidian';
+import { registerCommands } from './commands';
 import {
 	DEFAULT_SETTINGS,
-	MyPluginSettings,
-	SampleSettingTab,
+	HOVER_LINK_SOURCE_ID,
+	VIEW_TYPE_LUMEN_GRAPH,
 } from './settings';
+import { GraphScope, LumenGraphSettings } from './types';
+import { FuturisticGraphView } from './ui/graphView';
+import { LumenGraphSettingTab } from './ui/settingsTab';
 
-// Remember to rename these classes and interfaces!
-
-export default class MyPlugin extends Plugin {
-	settings!: MyPluginSettings;
-
-	async onload() {
-		await this.loadSettings();
-
-		// This creates an icon in the left ribbon.
-		this.addRibbonIcon('dice', 'Sample', (_evt: MouseEvent) => {
-			// Called when the user clicks the icon.
-			new Notice('This is a notice!');
-		});
-
-		// This adds a status bar item to the bottom of the app. Does not work on mobile apps.
-		const statusBarItemEl = this.addStatusBarItem();
-		statusBarItemEl.setText('Status bar text');
-
-		// This adds a simple command that can be triggered anywhere
-		this.addCommand({
-			id: 'open-modal-simple',
-			name: 'Open modal (simple)',
-			callback: () => {
-				new SampleModal(this.app).open();
-			},
-		});
-		// This adds an editor command that can perform some operation on the current editor instance
-		this.addCommand({
-			id: 'replace-selected',
-			name: 'Replace selected content',
-			editorCallback: (
-				editor: Editor,
-				_ctx: MarkdownView | MarkdownFileInfo,
-			) => {
-				editor.replaceSelection('Sample editor command');
-			},
-		});
-		// This adds a complex command that can check whether the current state of the app allows execution of the command
-		this.addCommand({
-			id: 'open-modal-complex',
-			name: 'Open modal (complex)',
-			checkCallback: (checking: boolean) => {
-				// Conditions to check
-				const markdownView =
-					this.app.workspace.getActiveViewOfType(MarkdownView);
-				if (markdownView) {
-					// If checking is true, we're simply "checking" if the command can be run.
-					// If checking is false, then we want to actually perform the operation.
-					if (!checking) {
-						new SampleModal(this.app).open();
-					}
-
-					// This command will only show up in Command Palette when the check function returns true
-					return true;
-				}
-				return false;
-			},
-		});
-
-		// This adds a settings tab so the user can configure various aspects of the plugin
-		this.addSettingTab(new SampleSettingTab(this.app, this));
-
-		// If the plugin hooks up any global DOM events (on parts of the app that doesn't belong to this plugin)
-		// Using this function will automatically remove the event listener when this plugin is disabled.
-		this.registerDomEvent(activeDocument, 'click', (_evt: MouseEvent) => {
-			new Notice('Click');
-		});
-
-		// When registering intervals, this function will automatically clear the interval when the plugin is disabled.
-		this.registerInterval(
-			window.setInterval(() => console.log('setInterval'), 5 * 60 * 1000),
-		);
-	}
-
-	onunload() {}
-
-	async loadSettings() {
-		this.settings = Object.assign(
-			{},
-			DEFAULT_SETTINGS,
-			(await this.loadData()) as Partial<MyPluginSettings>,
-		);
-	}
-
-	async saveSettings() {
-		await this.saveData(this.settings);
-	}
+interface AppWithSettings {
+	setting?: {
+		open: () => void;
+		openTabById: (id: string) => void;
+	};
 }
 
-class SampleModal extends Modal {
-	onOpen() {
-		const { contentEl } = this;
-		contentEl.setText('Woah!');
+/** Main Obsidian plugin class managing settings persistence and graph view lifecycle. */
+export default class LumenGraphPlugin extends Plugin {
+	settings: LumenGraphSettings = { ...DEFAULT_SETTINGS };
+
+	async onload(): Promise<void> {
+		await this.loadSettings();
+
+		this.registerView(
+			VIEW_TYPE_LUMEN_GRAPH,
+			(leaf: WorkspaceLeaf) => new FuturisticGraphView(leaf, this, 'global'),
+		);
+
+		this.registerHoverLinkSource(HOVER_LINK_SOURCE_ID, {
+			display: 'Lumen-Graph',
+			defaultMod: true,
+		});
+
+		this.addRibbonIcon('orbit', 'Open futuristic graph', () => {
+			void this.openGraphView('global');
+		});
+
+		registerCommands(this);
+		this.addSettingTab(new LumenGraphSettingTab(this.app, this));
 	}
 
-	onClose() {
-		const { contentEl } = this;
-		contentEl.empty();
+	onunload(): void {
+		// Views and events registered via this.register* are cleaned up automatically.
+	}
+
+	/** Loads persisted settings merged with defaults. */
+	async loadSettings(): Promise<void> {
+		const loaded = (await this.loadData()) as Partial<LumenGraphSettings> | null;
+		this.settings = Object.assign({}, DEFAULT_SETTINGS, loaded ?? {});
+	}
+
+	/** Persists the current settings object to plugin storage. */
+	async saveSettings(): Promise<void> {
+		await this.saveData(this.settings);
+	}
+
+	/** Applies a partial settings update, saves it, and refreshes all open graph panes. */
+	async updateSettings(patch: Partial<LumenGraphSettings>): Promise<void> {
+		this.settings = { ...this.settings, ...patch };
+		await this.saveSettings();
+		this.refreshOpenViews();
+	}
+
+	/** Restores all settings, custom rules, and saved presets back to defaults. */
+	async resetSettings(): Promise<void> {
+		this.settings = { ...DEFAULT_SETTINGS, colorGroups: [], viewPresets: [] };
+		await this.saveSettings();
+		this.refreshOpenViews();
+	}
+
+	/** Opens Obsidian's settings modal directly on this plugin's configuration tab. */
+	openPluginSettings(): void {
+		const appWithSetting = this.app as unknown as AppWithSettings;
+		if (appWithSetting.setting) {
+			appWithSetting.setting.open();
+			appWithSetting.setting.openTabById(this.manifest.id);
+		}
+	}
+
+	/** Opens or focuses a global tab or local sidebar graph view. */
+	async openGraphView(scope: GraphScope): Promise<void> {
+		const { workspace } = this.app;
+		const existing = workspace.getLeavesOfType(VIEW_TYPE_LUMEN_GRAPH);
+
+		let targetLeaf: WorkspaceLeaf | undefined;
+		if (scope === 'local') {
+			targetLeaf = workspace.getRightLeaf(false) ?? workspace.getLeaf('tab');
+		} else {
+			targetLeaf = existing[0] ?? workspace.getLeaf('tab');
+		}
+
+		if (!targetLeaf) return;
+
+		await targetLeaf.setViewState({
+			type: VIEW_TYPE_LUMEN_GRAPH,
+			active: true,
+			state: {
+				scope,
+				dimension: this.settings.defaultDimension,
+				localDepth: this.settings.defaultLocalDepth,
+				localAnchorPath: this.app.workspace.getActiveFile()?.path ?? null,
+			},
+		});
+
+		await workspace.revealLeaf(targetLeaf);
+	}
+
+	private refreshOpenViews(): void {
+		const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_LUMEN_GRAPH);
+		for (const leaf of leaves) {
+			if (leaf.view instanceof FuturisticGraphView) {
+				leaf.view.onSettingsUpdated();
+			}
+		}
 	}
 }

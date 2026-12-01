@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-sample-plugin",
+	"name": "lumen-graph",
 	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"description": "Futuristic, minimal 2D and 3D interactive graph view for Obsidian.",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
