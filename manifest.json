@@ -4,6 +4,6 @@
 	"version": "1.0.0",
 	"minAppVersion": "1.7.2",
 	"description": "Futuristic, minimal 2D and 3D interactive graph view with glowing nodes, animated energy links, tag cluster nebulae, and color themes.",
-	"author": "Lumen-Graph",
+	"author": "mithil-dorle",
 	"isDesktopOnly": false
 }
