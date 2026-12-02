@@ -33,10 +33,10 @@ A futuristic, minimal, interactive **2D and 3D graph view** plugin for [Obsidian
 - **Large-Vault Ready**: Uses Barnes-Hut quadtree/octree spatial repulsion when graphs exceed 180 nodes.
 
 ---
-![img_1](images\img_01.png)
-![img_2](images\img_02.png)
-![img_3](images\img_03.png)
-![img_4](images\img_04.png)
+![img_1](images/img_01.png)
+![img_2](images/img_02.png)
+![img_3](images/img_03.png)
+![img_4](images/img_04.png)
 ---
 
 ## Controls & Hotkeys
