@@ -1,7 +1,7 @@
 {
 	"id": "astra-graph",
 	"name": "Astra Graph",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.7.2",
 	"description": "Futuristic, minimal 2D and 3D interactive graph view with glowing nodes, animated energy links, tag cluster nebulae, and color themes.",
 	"author": "mithil-dorle",
