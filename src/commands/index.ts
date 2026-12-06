@@ -3,13 +3,13 @@
  */
 import { Notice, Plugin } from 'obsidian';
 import { THEME_LIST } from '../graph/themes';
-import { GraphScope, LumenGraphSettings } from '../types';
+import { GraphScope, AstraGraphSettings } from '../types';
 import { FuturisticGraphView } from '../ui/graphView';
 
 export interface CommandHost extends Plugin {
-	settings: LumenGraphSettings;
+	settings: AstraGraphSettings;
 	openGraphView: (scope: GraphScope) => Promise<void>;
-	updateSettings: (patch: Partial<LumenGraphSettings>) => Promise<void>;
+	updateSettings: (patch: Partial<AstraGraphSettings>) => Promise<void>;
 }
 
 /** Registers all user-facing Obsidian commands for the graph plugin. */

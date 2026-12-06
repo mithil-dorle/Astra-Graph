@@ -22,9 +22,9 @@ import { buildGraphData, findShortestPath } from '../graph/data';
 import { disperseNodesZ, stepPhysics } from '../graph/physics';
 import { FuturisticGraphRenderer } from '../graph/renderer';
 import { resolveTheme } from '../graph/themes';
-import { VIEW_TYPE_LUMEN_GRAPH } from '../settings';
+import { VIEW_TYPE_ASTRA_GRAPH } from '../settings';
 import {
-	LumenGraphSettings,
+	AstraGraphSettings,
 	CameraState,
 	DragLinkPreview,
 	GraphData,
@@ -39,8 +39,8 @@ import {
 import { GraphControlsHud, PreviewHeadingItem } from './controlsHud';
 
 export interface GraphPluginHost {
-	settings: LumenGraphSettings;
-	updateSettings: (patch: Partial<LumenGraphSettings>) => Promise<void>;
+	settings: AstraGraphSettings;
+	updateSettings: (patch: Partial<AstraGraphSettings>) => Promise<void>;
 	openPluginSettings: () => void;
 }
 
@@ -167,11 +167,11 @@ export class FuturisticGraphView extends ItemView {
 	}
 
 	getViewType(): string {
-		return VIEW_TYPE_LUMEN_GRAPH;
+		return VIEW_TYPE_ASTRA_GRAPH;
 	}
 
 	getDisplayText(): string {
-		return this.filter.scope === 'local' ? 'Lumen-Graph local' : 'Lumen-Graph';
+		return this.filter.scope === 'local' ? 'Astra Graph local' : 'Astra Graph';
 	}
 
 	getIcon(): string {
@@ -1341,7 +1341,7 @@ export class FuturisticGraphView extends ItemView {
 			const dataUrl = this.canvasEl.toDataURL('image/png');
 			const link = createEl('a');
 			link.href = dataUrl;
-			link.download = `lumen-graph-${Date.now()}.png`;
+			link.download = `astra-graph-${Date.now()}.png`;
 			link.click();
 			new Notice('Exported graph snapshot');
 		} catch {

@@ -6,7 +6,7 @@ import { App, Plugin, PluginSettingTab, Setting } from 'obsidian';
 import { DEFAULT_SETTINGS } from '../settings';
 import { THEME_LIST } from '../graph/themes';
 import {
-	LumenGraphSettings,
+	AstraGraphSettings,
 	ColorGroupRule,
 	GraphColorMode,
 	GraphDimension,
@@ -15,13 +15,13 @@ import {
 } from '../types';
 
 export interface SettingsPluginHost extends Plugin {
-	settings: LumenGraphSettings;
-	updateSettings: (patch: Partial<LumenGraphSettings>) => Promise<void>;
+	settings: AstraGraphSettings;
+	updateSettings: (patch: Partial<AstraGraphSettings>) => Promise<void>;
 	resetSettings: () => Promise<void>;
 }
 
-/** Settings tab rendered under Settings → Lumen-Graph. */
-export class LumenGraphSettingTab extends PluginSettingTab {
+/** Settings tab rendered under Settings → Astra Graph. */
+export class AstraGraphSettingTab extends PluginSettingTab {
 	private host: SettingsPluginHost;
 
 	constructor(app: App, plugin: SettingsPluginHost) {

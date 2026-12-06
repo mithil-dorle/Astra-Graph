@@ -1,4 +1,4 @@
-# Lumen-Graph
+# Astra Graph
 
 A futuristic, minimal, interactive **2D and 3D graph view** plugin for [Obsidian](https://obsidian.md), built for zero-dependency performance and clean visual clarity.
 
@@ -68,7 +68,7 @@ A futuristic, minimal, interactive **2D and 3D graph view** plugin for [Obsidian
 
 ## Dedicated Settings Page
 
-Configure everything under **Settings → Lumen-Graph**:
+Configure everything under **Settings → Astra Graph**:
 - **Theme and appearance**: Visual swatch cards, custom accent override, minimal toolbar mode, corner telemetry, spatial background grid, parallax starfield, default layout geometry, and node color mode.
 - **Glowing nodes and labels**: Glow intensity, node size scale, label zoom threshold, hub telemetry rings, 2-hop hover focus, custom node shapes, anti-overlap label guard, orphans, unresolved links, and `#tag` hub nodes.
 - **Links and animated arrows**: Directional arrows, arrow size, animated energy pulses, adaptive pulses by link count, suggest unlinked mentions, pulse speed/density, curved links, and link opacity.
@@ -82,8 +82,8 @@ Configure everything under **Settings → Lumen-Graph**:
 
 ### Manual Installation
 1. Download `main.js`, `manifest.json`, and `styles.css` from the latest release.
-2. Copy them into `<YourVault>/.obsidian/plugins/lumen-graph/`.
-3. Reload Obsidian and enable **Lumen-Graph** under **Settings → Community plugins**.
+2. Copy them into `<YourVault>/.obsidian/plugins/astra-graph/`.
+3. Reload Obsidian and enable **Astra Graph** under **Settings → Community plugins**.
 
 ### Development Setup
 ```bash

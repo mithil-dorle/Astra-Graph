@@ -42,7 +42,7 @@ export interface GraphViewPreset {
 	activeTagFilter: string | null;
 }
 
-export interface LumenGraphSettings {
+export interface AstraGraphSettings {
 	theme: ThemeId;
 	customAccentColor: string;
 	useCustomAccent: boolean;

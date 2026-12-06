@@ -1,5 +1,5 @@
 /**
- * Lumen-Graph plugin entry point.
+ * Astra Graph plugin entry point.
  * Keeps startup minimal by registering only the graph view, commands, ribbon icon,
  * hover-link source, and dedicated settings tab.
  */
@@ -8,11 +8,11 @@ import { registerCommands } from './commands';
 import {
 	DEFAULT_SETTINGS,
 	HOVER_LINK_SOURCE_ID,
-	VIEW_TYPE_LUMEN_GRAPH,
+	VIEW_TYPE_ASTRA_GRAPH,
 } from './settings';
-import { GraphScope, LumenGraphSettings } from './types';
+import { GraphScope, AstraGraphSettings } from './types';
 import { FuturisticGraphView } from './ui/graphView';
-import { LumenGraphSettingTab } from './ui/settingsTab';
+import { AstraGraphSettingTab } from './ui/settingsTab';
 
 interface AppWithSettings {
 	setting?: {
@@ -22,19 +22,19 @@ interface AppWithSettings {
 }
 
 /** Main Obsidian plugin class managing settings persistence and graph view lifecycle. */
-export default class LumenGraphPlugin extends Plugin {
-	settings: LumenGraphSettings = { ...DEFAULT_SETTINGS };
+export default class AstraGraphPlugin extends Plugin {
+	settings: AstraGraphSettings = { ...DEFAULT_SETTINGS };
 
 	async onload(): Promise<void> {
 		await this.loadSettings();
 
 		this.registerView(
-			VIEW_TYPE_LUMEN_GRAPH,
+			VIEW_TYPE_ASTRA_GRAPH,
 			(leaf: WorkspaceLeaf) => new FuturisticGraphView(leaf, this, 'global'),
 		);
 
 		this.registerHoverLinkSource(HOVER_LINK_SOURCE_ID, {
-			display: 'Lumen-Graph',
+			display: 'Astra Graph',
 			defaultMod: true,
 		});
 
@@ -43,7 +43,7 @@ export default class LumenGraphPlugin extends Plugin {
 		});
 
 		registerCommands(this);
-		this.addSettingTab(new LumenGraphSettingTab(this.app, this));
+		this.addSettingTab(new AstraGraphSettingTab(this.app, this));
 	}
 
 	onunload(): void {
@@ -52,7 +52,7 @@ export default class LumenGraphPlugin extends Plugin {
 
 	/** Loads persisted settings merged with defaults. */
 	async loadSettings(): Promise<void> {
-		const loaded = (await this.loadData()) as Partial<LumenGraphSettings> | null;
+		const loaded = (await this.loadData()) as Partial<AstraGraphSettings> | null;
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, loaded ?? {});
 	}
 
@@ -62,7 +62,7 @@ export default class LumenGraphPlugin extends Plugin {
 	}
 
 	/** Applies a partial settings update, saves it, and refreshes all open graph panes. */
-	async updateSettings(patch: Partial<LumenGraphSettings>): Promise<void> {
+	async updateSettings(patch: Partial<AstraGraphSettings>): Promise<void> {
 		this.settings = { ...this.settings, ...patch };
 		await this.saveSettings();
 		this.refreshOpenViews();
@@ -87,7 +87,7 @@ export default class LumenGraphPlugin extends Plugin {
 	/** Opens or focuses a global tab or local sidebar graph view. */
 	async openGraphView(scope: GraphScope): Promise<void> {
 		const { workspace } = this.app;
-		const existing = workspace.getLeavesOfType(VIEW_TYPE_LUMEN_GRAPH);
+		const existing = workspace.getLeavesOfType(VIEW_TYPE_ASTRA_GRAPH);
 
 		let targetLeaf: WorkspaceLeaf | undefined;
 		if (scope === 'local') {
@@ -99,7 +99,7 @@ export default class LumenGraphPlugin extends Plugin {
 		if (!targetLeaf) return;
 
 		await targetLeaf.setViewState({
-			type: VIEW_TYPE_LUMEN_GRAPH,
+			type: VIEW_TYPE_ASTRA_GRAPH,
 			active: true,
 			state: {
 				scope,
@@ -113,7 +113,7 @@ export default class LumenGraphPlugin extends Plugin {
 	}
 
 	private refreshOpenViews(): void {
-		const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_LUMEN_GRAPH);
+		const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_ASTRA_GRAPH);
 		for (const leaf of leaves) {
 			if (leaf.view instanceof FuturisticGraphView) {
 				leaf.view.onSettingsUpdated();

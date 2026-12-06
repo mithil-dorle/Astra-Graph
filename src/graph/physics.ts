@@ -3,7 +3,7 @@
  * Supports pairwise and Barnes-Hut quadtree/octree repulsion, spring edges,
  * tag cluster cohesion, and 6 geometric layout modes.
  */
-import { LumenGraphSettings, GraphData, GraphNode } from '../types';
+import { AstraGraphSettings, GraphData, GraphNode } from '../types';
 import { hashString } from './themes';
 
 /** Seeds initial Z-depth coordinates when transitioning from planar 2D into 3D orbital mode. */
@@ -28,7 +28,7 @@ interface TargetVec {
 
 function computeStructuredTargets(
 	nodes: GraphNode[],
-	layout: LumenGraphSettings['layoutMode'],
+	layout: AstraGraphSettings['layoutMode'],
 	is3d: boolean,
 ): Map<string, TargetVec> | null {
 	const n = nodes.length;
@@ -273,7 +273,7 @@ function applyBHRepulsion(
 /** Advances one simulation step in 2D or 3D and returns mean kinetic energy. */
 export function stepPhysics(
 	data: GraphData,
-	settings: LumenGraphSettings,
+	settings: AstraGraphSettings,
 	is3d: boolean,
 	draggedNodeId: string | null,
 	cooling = 1,

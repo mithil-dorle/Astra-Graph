@@ -5,7 +5,7 @@
  */
 import { App, getAllTags } from 'obsidian';
 import {
-	LumenGraphSettings,
+	AstraGraphSettings,
 	ClusterInfo,
 	ColorGroupRule,
 	EdgeKind,
@@ -157,7 +157,7 @@ function initialPosition(
  */
 export function buildGraphData(
 	app: App,
-	settings: LumenGraphSettings,
+	settings: AstraGraphSettings,
 	filter: GraphViewFilterState,
 	theme: ThemePalette,
 	is3d: boolean,

@@ -6,7 +6,7 @@
  */
 import { setIcon, setTooltip } from 'obsidian';
 import {
-	LumenGraphSettings,
+	AstraGraphSettings,
 	ClusterInfo,
 	GraphColorMode,
 	GraphData,
@@ -34,7 +34,7 @@ export interface InspectorDetails {
 export interface HudCallbacks {
 	onDimensionChange: (dim: GraphDimension) => void;
 	onFilterChange: (patch: Partial<GraphViewFilterState>) => void;
-	onSettingsPatch: (patch: Partial<LumenGraphSettings>) => void;
+	onSettingsPatch: (patch: Partial<AstraGraphSettings>) => void;
 	onTogglePause: () => void;
 	onResetCamera: () => void;
 	onClusterHover: (tag: string | null) => void;
@@ -92,7 +92,7 @@ export class GraphControlsHud {
 	private colorModeBtns: Map<GraphColorMode, HTMLButtonElement> = new Map();
 	private themeBtns: Map<ThemeId, HTMLButtonElement> = new Map();
 	private syncCallbacks: Array<
-		(filter: GraphViewFilterState, settings: LumenGraphSettings) => void
+		(filter: GraphViewFilterState, settings: AstraGraphSettings) => void
 	> = [];
 
 	private drawerOpen = false;
@@ -103,7 +103,7 @@ export class GraphControlsHud {
 		containerEl: HTMLElement,
 		private callbacks: HudCallbacks,
 		initialFilter: GraphViewFilterState,
-		initialSettings: LumenGraphSettings,
+		initialSettings: AstraGraphSettings,
 		initialDim: GraphDimension,
 	) {
 		this.rootEl = containerEl.createDiv({ cls: 'ag-hud-layer' });
@@ -566,7 +566,7 @@ export class GraphControlsHud {
 	private createTogglePill(
 		parent: HTMLElement,
 		label: string,
-		getter: (s: LumenGraphSettings, f: GraphViewFilterState) => boolean,
+		getter: (s: AstraGraphSettings, f: GraphViewFilterState) => boolean,
 		onChange: (val: boolean) => void,
 	): HTMLButtonElement {
 		const btn = parent.createEl('button', {
@@ -593,7 +593,7 @@ export class GraphControlsHud {
 		min: number,
 		max: number,
 		step: number,
-		getter: (s: LumenGraphSettings) => number,
+		getter: (s: AstraGraphSettings) => number,
 		onChange: (val: number) => void,
 	): void {
 		const row = parent.createDiv({ cls: 'ag-slider-row' });
@@ -660,7 +660,7 @@ export class GraphControlsHud {
 
 	syncState(
 		filter: GraphViewFilterState,
-		settings: LumenGraphSettings,
+		settings: AstraGraphSettings,
 		dim: GraphDimension,
 		paused: boolean,
 	): void {

@@ -1,5 +1,5 @@
 {
-	"name": "lumen-graph",
+	"name": "astra-graph",
 	"version": "1.0.0",
 	"description": "Futuristic, minimal 2D and 3D interactive graph view for Obsidian.",
 	"main": "main.js",

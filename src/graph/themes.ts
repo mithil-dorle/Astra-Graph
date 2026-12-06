@@ -2,7 +2,7 @@
  * Curated futuristic color palettes and color conversion/hashing utilities.
  * Supports 7 fixed dark themes plus an adaptive theme synced to Obsidian CSS variables.
  */
-import { LumenGraphSettings, ThemeId, ThemePalette } from '../types';
+import { AstraGraphSettings, ThemeId, ThemePalette } from '../types';
 
 /** Built-in theme definitions keyed by ThemeId. */
 export const GRAPH_THEMES: Record<ThemeId, ThemePalette> = {
@@ -301,7 +301,7 @@ function readObsidianCssColor(varName: string, fallback: string): string {
 }
 
 /** Resolves the active ThemePalette, applying Obsidian Adaptive CSS vars and custom accent overrides. */
-export function resolveTheme(settings: LumenGraphSettings): ThemePalette {
+export function resolveTheme(settings: AstraGraphSettings): ThemePalette {
 	const base = GRAPH_THEMES[settings.theme] ?? GRAPH_THEMES['quantum-cyan'];
 	const theme: ThemePalette = { ...base, clusterPalette: [...base.clusterPalette] };
 

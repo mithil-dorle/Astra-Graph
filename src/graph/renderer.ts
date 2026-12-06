@@ -4,7 +4,7 @@
  * degree-calibrated animated energy pulses, custom node shapes, and priority label layout.
  */
 import {
-	LumenGraphSettings,
+	AstraGraphSettings,
 	CameraState,
 	DragLinkPreview,
 	GraphData,
@@ -295,7 +295,7 @@ export class FuturisticGraphRenderer {
 		ctx: CanvasRenderingContext2D,
 		data: GraphData,
 		camera: CameraState,
-		settings: LumenGraphSettings,
+		settings: AstraGraphSettings,
 		theme: ThemePalette,
 		opts: RenderOptions,
 	): void {
@@ -464,7 +464,7 @@ export class FuturisticGraphRenderer {
 		width: number,
 		height: number,
 		camera: CameraState,
-		settings: LumenGraphSettings,
+		settings: AstraGraphSettings,
 		theme: ThemePalette,
 		is3d: boolean,
 		timeSec: number,
@@ -657,7 +657,7 @@ export class FuturisticGraphRenderer {
 		ctx: CanvasRenderingContext2D,
 		data: GraphData,
 		camera: CameraState,
-		settings: LumenGraphSettings,
+		settings: AstraGraphSettings,
 		theme: ThemePalette,
 		width: number,
 		height: number,
@@ -778,7 +778,7 @@ export class FuturisticGraphRenderer {
 	private drawEdges(
 		ctx: CanvasRenderingContext2D,
 		edges: GraphEdge[],
-		settings: LumenGraphSettings,
+		settings: AstraGraphSettings,
 		theme: ThemePalette,
 		timeSec: number,
 		is3d: boolean,
@@ -1061,7 +1061,7 @@ export class FuturisticGraphRenderer {
 
 	private drawNodes(
 		ctx: CanvasRenderingContext2D,
-		settings: LumenGraphSettings,
+		settings: AstraGraphSettings,
 		theme: ThemePalette,
 		timeSec: number,
 		timeMs: number,
@@ -1277,7 +1277,7 @@ export class FuturisticGraphRenderer {
 		ctx: CanvasRenderingContext2D,
 		data: GraphData,
 		camera: CameraState,
-		settings: LumenGraphSettings,
+		settings: AstraGraphSettings,
 		theme: ThemePalette,
 		width: number,
 		height: number,

@@ -1,6 +1,6 @@
 {
-	"id": "md-lumen-graph",
-	"name": "Lumen-Graph",
+	"id": "astra-graph",
+	"name": "Astra Graph",
 	"version": "1.0.0",
 	"minAppVersion": "1.7.2",
 	"description": "Futuristic, minimal 2D and 3D interactive graph view with glowing nodes, animated energy links, tag cluster nebulae, and color themes.",

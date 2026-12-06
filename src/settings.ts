@@ -1,10 +1,10 @@
 /**
  * Default plugin configuration values and view identifiers.
  */
-import { LumenGraphSettings } from './types';
+import { AstraGraphSettings } from './types';
 
 /** Default configuration applied on first load or reset. */
-export const DEFAULT_SETTINGS: LumenGraphSettings = {
+export const DEFAULT_SETTINGS: AstraGraphSettings = {
 	theme: 'quantum-cyan',
 	customAccentColor: '#00f0ff',
 	useCustomAccent: false,
@@ -60,5 +60,5 @@ export const DEFAULT_SETTINGS: LumenGraphSettings = {
 	viewPresets: [],
 };
 
-export const VIEW_TYPE_LUMEN_GRAPH = 'lumen-graph-view';
-export const HOVER_LINK_SOURCE_ID = 'lumen-graph';
+export const VIEW_TYPE_ASTRA_GRAPH = 'astra-graph-view';
+export const HOVER_LINK_SOURCE_ID = 'astra-graph';
